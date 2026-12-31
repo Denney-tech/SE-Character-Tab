@@ -1,0 +1,94 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = tab
+indent_size = 4
+tab_width = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{csproj,props,targets,json,yml,yaml,md}]
+indent_style = space
+indent_size = 2
+
+# ============================================================================
+# Lint policy: warnings only, and fixed in code a change already touches. Where
+# this plugin follows the naming and layout conventions of the game's mods and
+# plugins, the rule against them is off. Otherwise the rule wins, unless
+# following it would break something.
+# ============================================================================
+
+[*.cs]
+
+# ---- Documentation ---------------------------------------------------------
+# Opt in later, not a day-one gate.
+dotnet_diagnostic.SA1600.severity = none   # ElementsMustBeDocumented
+dotnet_diagnostic.SA1601.severity = none   # PartialElementsMustBeDocumented
+dotnet_diagnostic.SA1602.severity = none   # EnumerationItemsMustBeDocumented
+dotnet_diagnostic.SA1633.severity = none   # FileMustHaveHeader
+
+# SA0001 reports only that XML comment analysis is off, which it is on purpose,
+# once per build per target framework. StyleCop documents this as the
+# GenerateDocumentationFile condition.
+dotnet_diagnostic.SA0001.severity = none   # XmlCommentAnalysisDisabled
+
+# ---- Field naming: the m_ / s_ prefixes ------------------------------------
+# m_ for instance fields and s_ for static ones, as in Space Engineers modding.
+dotnet_diagnostic.SA1308.severity = none   # VariableNamesMustNotBePrefixed
+dotnet_diagnostic.SA1310.severity = none   # FieldNamesMustNotContainUnderscore
+dotnet_diagnostic.SA1311.severity = none   # StaticReadonlyFieldsMustBeginWithUpperCaseLetter
+
+# ---- SCREAMING_CASE constants ----------------------------------------------
+# Allowed, as in Space Engineers modding.
+dotnet_diagnostic.CA1707.severity = none   # IdentifiersShouldNotContainUnderscores
+
+# ---- Implicit access modifiers ---------------------------------------------
+# private is left out where it is the default.
+dotnet_diagnostic.SA1400.severity = none   # AccessModifierMustBeDeclared
+
+# ---- Public fields on data types -------------------------------------------
+# Plain data types have public fields.
+dotnet_diagnostic.SA1401.severity = none   # FieldsMustBePrivate
+dotnet_diagnostic.CA1051.severity = none   # DoNotDeclareVisibleInstanceFields
+
+# ---- Braceless single-line guards ------------------------------------------
+# A guard may be an if on one line and its statement on the next.
+dotnet_diagnostic.SA1503.severity = none   # BracesMustNotBeOmitted
+
+# ---- Comment and member packing --------------------------------------------
+# Comments sit directly against the code they describe, and related members are
+# packed together. SA1512 stays on: it asks for the same.
+dotnet_diagnostic.SA1515.severity = none   # SingleLineCommentMustBePrecededByBlankLine
+dotnet_diagnostic.SA1516.severity = none   # ElementsMustBeSeparatedByBlankLine
+dotnet_diagnostic.SA1513.severity = none   # ClosingBraceMustBeFollowedByBlankLine
+
+# ---- Empty string literal --------------------------------------------------
+# Either form is fine.
+dotnet_diagnostic.SA1122.severity = none   # UseStringEmptyForEmptyStrings
+
+# ---- Multiple statements on one line ---------------------------------------
+# Allowed for short pairs of calls.
+dotnet_diagnostic.SA1107.severity = none   # CodeMustNotContainMultipleStatementsOnOneLine
+
+# ============================================================================
+# Deliberately left on. Fix as the code they sit on is touched: SA1407, SA1117,
+# SA1201/SA1202/SA1203/SA1214, SA1208, SA1500/SA1501/SA1502/SA1519, SA1512.
+#
+# Also on, and wanted: CA1305, CA2201 (reserved exception types), CA1816
+# (SuppressFinalize) and CA1852 - real findings in a plugin that owns
+# unmanaged-adjacent lifetimes and runs inside somebody else's process.
+# ============================================================================
+
+# ---- Harmony injected parameters: BREAKAGE, not style ----------------------
+# Harmony binds patch arguments BY NAME. `__instance`, `__result`, `__state`,
+# `__args`, `__originalMethod` and the `___field` form are a documented contract
+# between the patch and the runtime, not identifiers we chose - renaming one does
+# not fail the build, it silently stops the injection or throws when the patch is
+# applied. SA1313 asks for exactly that rename.
+dotnet_diagnostic.SA1313.severity = none   # ParameterNamesMustBeginWithLowerCaseLetter
+
+# ---- Convention, unchanged from the original config ------------------------
+dotnet_diagnostic.SA1200.severity = none   # UsingDirectivesMustBePlacedCorrectly
+dotnet_diagnostic.SA1101.severity = none   # PrefixLocalCallsWithThis (commonly disabled)

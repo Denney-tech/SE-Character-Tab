@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PluginHub registration. The build copies it next to each local build as plugin.xml, so the
+  locally deployed plugin shows up under its real name. Runtimes is deliberately absent: Pulsar
+  filters on it, and a local build reads its runtime off the assembly instead.
+-->
+<PluginData xsi:type="GitHubPlugin"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <!-- Never change this once published: it is the plugin's identity to the loader. -->
+  <Id>D75A4F07-FB77-497A-ACDB-396857759863</Id>
+
+  <FriendlyName>Character Tab</FriendlyName>
+  <Author>denney</Author>
+  <Tooltip>One Character tab in the terminal, shared by the plugins that need it.</Tooltip>
+  <Description>
+Adds a Character tab to the terminal, after the game's own tabs, and shows the pages other plugins bring:
+each gets a button at the top of the tab. By itself it does nothing, and without such a plugin there is no tab.
+
+Unofficial: not made or endorsed by Keen Software House.
+  </Description>
+
+  <SourceDirectories>
+    <Directory>ClientPlugin</Directory>
+  </SourceDirectories>
+
+  <RepoId>OWNER/SE-Character-Tab</RepoId>
+  <Commit>TODO fill in at submission time</Commit>
+
+</PluginData>

@@ -1,0 +1,17 @@
+# Build output
+bin/
+__pycache__/
+obj/
+.vs/
+*.suo
+
+# Local machine paths, IDE state and private notes
+*.user
+CLAUDE.local.md
+
+# Viewer shots and other generated files
+build/
+
+# Working notes
+CLAUDE.md
+.claude/

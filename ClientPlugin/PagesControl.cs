@@ -16,12 +16,12 @@ namespace CharacterTab
 	/// </summary>
 	sealed class PagesControl : MyGuiControlParent
 	{
-		const float Left = -0.44f;
-		const float ButtonsAt = -0.342f;        // from the middle, as the pages' own positions
+		const float Left = -0.452f;             // where the game's own pages start
+		const float ButtonsAt = -0.315f;        // from the middle, as the pages' own positions; the terminal has a line at -0.36
 		const float ButtonHeight = 0.034f;
 		const float ButtonWidth = 0.13f;
 		const float Gap = 0.005f;
-		const float Lowered = 0.03f;            // how far the buttons push a page down
+		const float Lowered = 0.045f;           // how far the buttons push a page down
 
 		static string s_last;                   // the page looked at last, for the next time the menu opens
 

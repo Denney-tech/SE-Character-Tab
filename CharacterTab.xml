@@ -25,7 +25,7 @@ Unofficial: not made or endorsed by Keen Software House.
     <Directory>ClientPlugin</Directory>
   </SourceDirectories>
 
-  <RepoId>OWNER/SE-Character-Tab</RepoId>
+  <RepoId>Denney-tech/SE-Character-Tab</RepoId>
   <Commit>TODO fill in at submission time</Commit>
 
 </PluginData>

@@ -44,8 +44,12 @@ namespace CharacterTab
 				tab.Name = "PageCharacterTab";
 				tab.Text = new StringBuilder("Character");
 				tab.TextScale = textScale;
+
+				// Lays the tabs' buttons out for one more. The game draws none narrower than its texture, so without a smaller
+				// scale the last one sticks out of the row. Before the pages, which take the tab's size.
+				float row = MyGuiConstants.TEXTURE_BUTTON_DEFAULT_NORMAL.MinSizeGui.X * tabs.PagesCount;
+				tabs.TabButtonScale = Math.Min(tabs.TabButtonScale, tabs.Size.X / row);
 				tab.Controls.Add(new PagesControl(tab.Size, pages));
-				tabs.TabButtonScale = tabs.TabButtonScale;      // lays the tabs' buttons out for one more
 			}
 			catch (Exception e)
 			{

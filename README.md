@@ -36,4 +36,8 @@ Folders that aren't found go in `Directory.Build.props.user`, which isn't commit
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). Unofficial: not made or endorsed by Keen Software House.
+MIT, see [LICENSE](LICENSE). The build files are based on the
+[CometWorks client plugin template](https://github.com/CometWorks/client-plugin-template), under its own notice in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+Unofficial: not made or endorsed by Keen Software House.
